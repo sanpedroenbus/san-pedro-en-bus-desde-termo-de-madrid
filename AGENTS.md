@@ -65,6 +65,7 @@ If you are picking up a rebuild task, also read `makeover.md` in the repo root �
 - Test domain logic thoroughly: confidence thresholds, time ranges, duplicate suppression, validation, i18n lookup, unit-code normalization, and dashboard aggregation (including hidden-report and range-window exclusion — the aggregation is the app's evidentiary core, get it right).
 - Add component or Playwright tests for important UI states: selected route, selected problems, validation errors, loading, success, duplicate feedback, undo toast, empty dashboard, and dark mode.
 - Use Playwright for every user-facing feature flow: home actions, report submission, undo submission, explore filters, theme switch, dashboard chart rendering, and mobile viewport behavior.
+- `npm run test:ui` starts its own server on port 3100 with the live credentials blanked (`playwright.config.ts`). Never point these tests at another server: they submit reports and sign-ups. Stop any running `npm run dev` first.
 - Capture and review Playwright screenshots for mobile and desktop before calling UI work complete.
 - At the end of UI-facing development sessions, make the local dev server reachable from a real phone when practical, report the exact phone URL, and document any firewall, WSL, or network limitation if phone access cannot be verified.
 - Check accessibility with automated tooling where available and manual keyboard traversal for core flows.
@@ -101,3 +102,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
