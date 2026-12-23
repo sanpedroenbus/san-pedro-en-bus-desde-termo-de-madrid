@@ -27,7 +27,7 @@ export function AppHeader({
   const topRowRef = useRef<HTMLDivElement>(null);
   const navItems = [
     { href: `/${locale}`, label: dictionary.common.home, icon: Home, path: "" },
-    { href: `/${locale}/reportar`, label: dictionary.common.report, icon: ReportActionIcon, path: "/reportar", iconClassName: "text-heat-infierno" },
+    { href: `/${locale}/reportar`, label: dictionary.common.report, icon: ReportActionIcon, path: "/reportar" },
     { href: `/${locale}/explorar`, label: dictionary.common.explore, icon: ExploreActionIcon, path: "/explorar" },
     { href: `/${locale}/horarios`, label: dictionary.common.schedules, icon: Clock, path: "/horarios" },
     {
@@ -70,7 +70,7 @@ export function AppHeader({
               onClick={() => setIsOpen(false)}
             >
               <AppLogo />
-              <span className="min-w-0 truncate text-base font-semibold leading-5 sm:text-lg">{dictionary.common.appName}</span>
+              <span className="min-w-0 font-display truncate text-lg leading-6 sm:text-xl">{dictionary.common.appName}</span>
             </Link>
             <button
               aria-controls="app-navigation-drawer"
@@ -137,7 +137,6 @@ export function AppHeader({
                       aria-hidden="true"
                       className={cn(
                         "size-4",
-                        "iconClassName" in item && item.iconClassName,
                         current && item.path === "/reportar" ? "text-[var(--accent-contrast)]" : null,
                       )}
                     />

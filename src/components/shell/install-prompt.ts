@@ -41,9 +41,10 @@ export function getInstallMode(): InstallMode | null {
   return isIos ? "ios" : null;
 }
 
-export function offerInstall(dictionary: Dictionary) {
+// Returns whether the prompt was shown, so callers can avoid stacking another one.
+export function offerInstall(dictionary: Dictionary): boolean {
   const mode = getInstallMode();
-  if (!mode) return;
+  if (!mode) return false;
   const copy = dictionary.installPrompt;
   toast(copy.title, {
     description: mode === "ios" ? copy.iosDescription : copy.description,
@@ -51,6 +52,7 @@ export function offerInstall(dictionary: Dictionary) {
     cancel: { label: copy.dismiss, onClick: dismissInstallPrompt },
     duration: FEEDBACK_TOKENS.installToastDurationMs,
   });
+  return true;
 }
 
 async function promptInstall() {

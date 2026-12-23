@@ -21,6 +21,18 @@ test("home exposes the two primary actions and the disclaimer", async ({ page })
   await expect(page.getByText("Proyecto ciudadano, no afiliado a ninguna empresa de transporte")).toBeVisible();
 });
 
+test("home shows the Instagram link without scrolling, wide enough to spot", async ({ page }) => {
+  await page.goto("/es");
+
+  const instagram = page.getByTestId("home-instagram");
+  await expect(instagram).toHaveAttribute("href", "https://www.instagram.com/sanpedroenbus/");
+  await expect(instagram).toBeInViewport({ ratio: 1 });
+  const box = (await instagram.boundingBox())!;
+  const reportBox = (await page.getByTestId("home-report").boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(reportBox.width);
+  expect(box.height).toBeGreaterThan(reportBox.height);
+});
+
 test("report flow submits across categories, shows success feedback, and can be undone", async ({ page }, testInfo) => {
   const unit = getUniqueTestUnit(testInfo.project.name);
 

@@ -115,6 +115,26 @@ export const messages = {
     add: "Agregar",
     dismiss: "No, gracias",
   },
+  // Shareable 9:16 card at /api/og/semana, for Instagram stories and reels.
+  weeklyCard: {
+    title: "Los últimos 7 días en el bus",
+    reportsLabel: "reportes de pasajeros",
+    reportsLabelSingular: "reporte de pasajeros",
+    routesTitle: "Reportes por ruta",
+    otherRoutes: "Otras {routes} rutas",
+    otherRoute: "Otra ruta",
+    problemsTitle: "Lo más reportado",
+    emptyTitle: "Sin reportes en estos 7 días",
+    emptyBody: "Si algo no funciona en tu ruta, contalo. Cada reporte suma.",
+    caveat: "Reportes anónimos de pasajeros, contados tal cual. Son señales, no veredictos.",
+    cta: "Reportá en",
+  },
+  followPrompt: {
+    title: "Seguinos en Instagram",
+    description: "Publicamos lo que reportan los pasajeros. Mientras más gente lo vea, más difícil es ignorarlo.",
+    follow: "Seguir",
+    dismiss: "No, gracias",
+  },
   problems: {
     noHorarioClaro: "No tiene horario claro para pasar ni coincide con lo que dice en Google Maps",
     duroTodaLaVida: "Tiempo de espera excesivo",

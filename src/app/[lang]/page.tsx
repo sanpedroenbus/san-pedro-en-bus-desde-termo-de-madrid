@@ -36,17 +36,17 @@ export async function HomePageContent({
   const exploreHref = includeDemo ? "/demo/explorar" : `/${lang}/explorar`;
 
   return (
-    <main>
+    <main className="home-page">
       <section className="mx-auto flex max-w-5xl flex-col px-4 pb-5 pt-7 sm:pt-12">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-5">
           <TrainSilhouette />
-          <h1 className="mx-auto max-w-md text-center text-pretty text-sm font-normal leading-5 text-muted sm:text-base sm:leading-6">{dictionary.home.mission}</h1>
+          <h1 className="mx-auto max-w-md text-center text-[2.5rem] uppercase leading-[1.08] sm:text-5xl sm:leading-[1.08]">{dictionary.home.mission}</h1>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <Button asChild className="home-report-action min-h-0 justify-between rounded-md py-1.5 pl-3 pr-6 text-left text-white [&_*]:text-white" data-testid="home-report" variant="primary">
               <Link href={`/${lang}/reportar`}>
                 <span>
-                  <span className="block text-base">{dictionary.common.report}</span>
+                  <span className="font-display block text-xl leading-6">{dictionary.common.report}</span>
                   <span className="mt-px block text-xs font-normal opacity-90">{dictionary.home.reportDescription}</span>
                 </span>
                 <ReportActionIcon className="home-action-icon size-[1.875rem] text-white" />
@@ -55,13 +55,27 @@ export async function HomePageContent({
             <Button asChild className="home-explore-action min-h-0 justify-between rounded-md py-1.5 pl-3 pr-6 text-left" data-testid="home-explore" variant="secondary">
               <Link href={exploreHref}>
                 <span>
-                  <span className="block text-base">{dictionary.common.explore}</span>
+                  <span className="font-display block text-xl leading-6">{dictionary.common.explore}</span>
                   <span className="mt-px block text-xs font-normal opacity-80">{dictionary.home.exploreDescription}</span>
                 </span>
                 <ExploreActionIcon className="home-action-icon size-[1.875rem]" />
               </Link>
             </Button>
           </div>
+
+          <a
+            className="click-wave flex items-center gap-4 rounded-lg border-[3px] border-foreground bg-surface-raised p-4 text-foreground transition-colors duration-200 ease-out hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            data-testid="home-instagram"
+            href={INSTAGRAM_URL}
+            rel="me noreferrer"
+            target="_blank"
+          >
+            <InstagramIcon className="size-12" />
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold leading-5">{dictionary.common.instagramLabel}</span>
+              <span className="font-display block break-words text-3xl leading-9 sm:text-4xl sm:leading-10">{dictionary.common.instagramHandle}</span>
+            </span>
+          </a>
 
           <p className="text-center text-sm text-muted" data-testid="home-involve">
             {dictionary.home.involvePrompt}{" "}
@@ -77,20 +91,7 @@ export async function HomePageContent({
             <HomeReports dictionary={dictionary} includeDemo={includeDemo} locale={lang} />
           </Suspense>
 
-          <div className="flex flex-col items-center gap-2">
-            <a
-              aria-label={dictionary.common.instagramLabel}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-sm font-semibold text-muted transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              data-testid="home-instagram"
-              href={INSTAGRAM_URL}
-              rel="me noreferrer"
-              target="_blank"
-            >
-              <InstagramIcon className="size-4" />
-              {dictionary.common.instagramHandle}
-            </a>
-            <p className="text-center text-xs text-muted">{dictionary.common.disclaimer}</p>
-          </div>
+          <p className="text-center text-xs text-muted">{dictionary.common.disclaimer}</p>
         </div>
       </section>
     </main>
@@ -118,9 +119,9 @@ async function HomeReports({
         data-testid="home-report-count-banner"
         href="#home-recent-reports"
       >
-        <span className="shrink-0 font-mono text-4xl font-semibold leading-none tracking-[-0.035em] tabular-nums sm:text-5xl" data-testid="home-report-count">{dashboard.reportsLastDay}</span>
+        <span className="font-display shrink-0 text-4xl leading-none tabular-nums sm:text-5xl" data-testid="home-report-count">{dashboard.reportsLastDay}</span>
         <span className="min-w-0 flex-1 text-pretty text-sm font-semibold leading-4 text-muted sm:text-base sm:leading-5">{dictionary.home.reportsInWindow}</span>
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-heat-infierno-soft text-heat-infierno" data-testid="home-report-count-icon">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] text-[var(--accent-contrast)]" data-testid="home-report-count-icon">
           <Bus aria-hidden="true" className="size-6" />
         </span>
       </a>
@@ -195,7 +196,7 @@ function HomeReportsSkeleton({ dictionary }: { dictionary: Awaited<ReturnType<ty
 }
 
 function TrainSilhouette() {
-  return <span aria-hidden="true" className="home-train-silhouette mx-auto mb-1 aspect-[900/369] w-full max-w-64 text-muted opacity-60" />;
+  return <span aria-hidden="true" className="home-train-silhouette mx-auto mb-1 aspect-[900/369] w-full max-w-64 text-foreground" />;
 }
 
 function getTopRecentRoutes(reports: Report[]) {

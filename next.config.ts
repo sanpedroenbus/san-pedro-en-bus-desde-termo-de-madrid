@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
   // Private LAN addresses too, so the dev server can be tried from a phone.
   allowedDevOrigins: ["127.0.0.1", "192.168.*.*", "10.*.*.*"],
   devIndicators: false,
+  // The weekly story card reads the logo from disk (the image renderer blocks
+  // fetching it from the site's own origin), so ship it with that function.
+  outputFileTracingIncludes: {
+    "/api/og/semana": ["./public/icon.svg"],
+  },
   async headers() {
     return [
       {

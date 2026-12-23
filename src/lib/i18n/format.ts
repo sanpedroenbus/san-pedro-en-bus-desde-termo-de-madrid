@@ -30,6 +30,16 @@ export function formatLongDate(isoDate: string, locale: Locale) {
   });
 }
 
+// "4 – 10 nov 2026", in Costa Rica time.
+export function formatDateRange(start: Date, end: Date, locale: Locale) {
+  return new Intl.DateTimeFormat(getIntlLocale(locale), {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: APP_TIME_ZONE,
+  }).formatRange(start, end);
+}
+
 export function formatNumber(value: number, locale: Locale, options: Intl.NumberFormatOptions = {}) {
   return new Intl.NumberFormat(getIntlLocale(locale), {
     maximumFractionDigits: 2,

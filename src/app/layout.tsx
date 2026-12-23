@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Anton } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -7,6 +8,8 @@ import { Toaster } from "sonner";
 import { THEME_COLORS } from "@/lib/design/tokens";
 import { defaultAppCopy } from "@/lib/i18n/app-copy";
 import { getMetadataBase } from "@/lib/metadata";
+
+const anton = Anton({ subsets: ["latin"], variable: "--font-anton", weight: "400" });
 
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
@@ -37,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className="antialiased" lang="es" suppressHydrationWarning>
+    <html className={`${anton.variable} antialiased`} lang="es" suppressHydrationWarning>
       <body>
         <ThemeProvider>
           {children}

@@ -64,7 +64,7 @@ export function ProblemSelector({
                         selected ? "border-primary bg-primary" : "border-border",
                       )}
                     >
-                      {selected ? <CheckCircle2 className="size-[13px] text-white" strokeWidth={3} /> : null}
+                      {selected ? <CheckCircle2 className="size-[13px] text-primary-contrast" strokeWidth={3} /> : null}
                     </span>
                     {problemLabel}
                   </button>

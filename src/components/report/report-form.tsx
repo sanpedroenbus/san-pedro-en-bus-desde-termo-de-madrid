@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Clock, SquareArrowOutUpRight, TriangleAlert } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { offerFollow } from "@/components/shell/follow-prompt";
 import { offerInstall } from "@/components/shell/install-prompt";
 import { Button } from "@/components/ui/button";
 import { InfoTooltip } from "@/components/ui/tooltip";
@@ -138,13 +139,14 @@ export function ReportForm({ dictionary, locale }: { dictionary: Dictionary; loc
 
       startCooldown();
       saveLastReportRoute(route);
-      // Offer install only once the undo toast is gone, so the two never compete.
+      // Follow-ups wait until the undo toast is gone, so they never compete, and
+      // at most one shows: install when available, otherwise the Instagram follow.
       let undone = false;
-      let installOffered = false;
-      const offerInstallAfterUndoWindow = () => {
-        if (undone || installOffered) return;
-        installOffered = true;
-        offerInstall(dictionary);
+      let followUpOffered = false;
+      const offerFollowUpAfterUndoWindow = () => {
+        if (undone || followUpOffered) return;
+        followUpOffered = true;
+        if (!offerInstall(dictionary)) offerFollow(dictionary);
       };
       toast.success(dictionary.reportForm.success, {
         action: {
@@ -164,8 +166,8 @@ export function ReportForm({ dictionary, locale }: { dictionary: Dictionary; loc
           },
         },
         duration: FEEDBACK_TOKENS.undoToastDurationMs,
-        onAutoClose: offerInstallAfterUndoWindow,
-        onDismiss: offerInstallAfterUndoWindow,
+        onAutoClose: offerFollowUpAfterUndoWindow,
+        onDismiss: offerFollowUpAfterUndoWindow,
       });
       setProblems([]);
       setUnit("");

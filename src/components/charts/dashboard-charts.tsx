@@ -185,7 +185,7 @@ export function TrendChartCard({
               dataKey="reports"
               dot={false}
               name={dictionary.common.reports}
-              stroke="var(--accent)"
+              stroke="var(--chart-mark)"
               strokeWidth={2}
               type="monotone"
             />
@@ -409,7 +409,7 @@ function UnitExplorer({
                 />
                 <YAxis axisLine={false} allowDecimals={false} tickLine={false} />
                 <Tooltip content={<LocalizedTooltip labelName={dictionary.common.reports} locale={locale} />} cursor={{ fill: "var(--surface)" }} />
-                <Bar animationDuration={CHART_TOKENS.animationDurationMs} dataKey="reports" fill="var(--accent)" name={dictionary.common.reports} radius={CHART_TOKENS.barRadius} />
+                <Bar animationDuration={CHART_TOKENS.animationDurationMs} dataKey="reports" fill="var(--chart-mark)" name={dictionary.common.reports} radius={CHART_TOKENS.barRadius} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -454,7 +454,7 @@ function RankedBarChart({
   items,
   locale,
   valueName,
-  defaultFill = "var(--accent)",
+  defaultFill = "var(--chart-mark)",
 }: {
   items: RankedBarItem[];
   locale: Locale;

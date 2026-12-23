@@ -2,36 +2,37 @@
 name: "San Pedro en Bus"
 description: "A mobile-first civic PWA for reporting and exploring bus service problems in San Pedro, Costa Rica."
 colors:
-  bg: "oklch(0.985 0.012 92)"
-  bg-dark: "oklch(0.145 0.036 252)"
-  surface: "oklch(0.957 0.011 96)"
-  surface-dark: "oklch(0.205 0.034 250)"
-  surface-raised: "oklch(0.997 0.006 96)"
-  surface-raised-dark: "oklch(0.255 0.037 248)"
-  ink: "oklch(0.190 0.018 160)"
-  ink-dark: "oklch(0.955 0.000 0)"
-  muted: "oklch(0.450 0.014 160)"
-  muted-dark: "oklch(0.730 0.028 245)"
-  border: "oklch(0.860 0.014 96)"
-  border-dark: "oklch(0.360 0.040 248)"
-  primary: "oklch(0.520 0.125 160)"
+  brand: "oklch(0.863 0.186 113.7)"
+  bg: "oklch(0.985 0.012 114)"
+  bg-dark: "oklch(0.160 0.006 114)"
+  surface: "oklch(0.950 0.022 114)"
+  surface-dark: "oklch(0.210 0.008 114)"
+  surface-raised: "oklch(1 0 0)"
+  surface-raised-dark: "oklch(0.250 0.010 114)"
+  ink: "oklch(0.170 0.005 114)"
+  ink-dark: "oklch(0.960 0.010 114)"
+  muted: "oklch(0.420 0.012 114)"
+  muted-dark: "oklch(0.760 0.015 114)"
+  border: "oklch(0.860 0.020 114)"
+  border-dark: "oklch(0.380 0.014 114)"
+  primary: "oklch(0.170 0.005 114)"
   primary-contrast: "oklch(0.990 0.000 0)"
   success: "oklch(0.555 0.130 150)"
   warning: "oklch(0.710 0.160 76)"
   danger: "oklch(0.565 0.210 30)"
 typography:
   display:
-    fontFamily: "Geist, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Anton, Impact, Arial Narrow, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 680
+    fontWeight: 400
     lineHeight: 1.04
-    letterSpacing: "-0.025em"
+    letterSpacing: "0.01em"
   headline:
-    fontFamily: "Geist, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Anton, Impact, Arial Narrow, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 650
+    fontWeight: 400
     lineHeight: 1.12
-    letterSpacing: "-0.015em"
+    letterSpacing: "0.01em"
   title:
     fontFamily: "Geist, Inter, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
@@ -110,14 +111,14 @@ components:
 
 San Pedro en Bus should feel like a sharp public evidence tool built for someone standing on a bus with one hand free: fast to read, easy to share, and calm enough to trust. The product combines Flighty-like mobile status intelligence with Raycast-like action clarity: a confident current-state surface first, then two obvious actions.
 
-The default interface is light because people will use and screenshot it on phones outdoors and inside buses. Dark mode is supported from v1, but it should be a true theme switch, not the main visual identity. A restrained page glow is part of the current app shell, but it must stay quiet and never become decorative wallpaper.
+The default interface is light because people will use and screenshot it on phones outdoors and inside buses. Dark mode is supported from v1, but it should be a true theme switch, not the main visual identity. Home is lime edge to edge, like the flyer; the other pages stay near white.
 
 The system rejects official-transit-company mimicry, generic complaint-counter dashboards, glassmorphism, oversized rounded cards, and single average metrics that let a bad route disappear into a network-wide score. The dashboard leads with route-level report volume, never a single indicator.
 
 **Key Characteristics:**
 
 - Flighty-style live status surface with Raycast-style primary actions: Reportar and Explorar.
-- Restrained light surfaces, crisp borders, 8px cards, and compact data density.
+- A lime home page, restrained light surfaces elsewhere, crisp borders, 8px cards, and compact data density.
 - Route colors identify routes; problem-category colors identify what kind of problem was reported. Neither is reused for the other's job.
 - Dashboard modules are self-contained, screenshot-friendly evidence blocks.
 - Copy is direct and personal (see `PRODUCT.md`'s Brand Personality), not satirical.
@@ -134,11 +135,13 @@ The system rejects official-transit-company mimicry, generic complaint-counter d
 
 ## 2. Colors
 
-The palette is creamy civic utility with a quiet green primary, a blue-black dark theme, distinct route-identity colors, and a four-category problem palette.
+The palette comes from the printed flyer: lime, black and white. It adds distinct route-identity colors, and a four-category problem palette.
 
 ### Primary
 
-- **Civic Green** (`oklch(0.520 0.125 160)`): Primary actions, selected neutral controls, focus affordances, and links when route or problem-category meaning is not in play.
+- **Flyer Lime** (`--brand`, `oklch(0.863 0.186 113.7)`, `#d2de24`): home page background, logo, selected filters and nav item (`--accent`). Only dark ink goes on it (14:1); white on lime is 1.5:1 and unreadable.
+- **Ink** (`--primary`): primary buttons, selected problems and focus rings in light mode. In dark mode `--primary` is Flyer Lime with ink text.
+- **Chart mark** (`--chart-mark`): single-color bars and lines. Ink in light mode, because lime disappears on white; lime in dark mode.
 
 ### Route identity
 
@@ -164,17 +167,17 @@ Four categories, used only for the reports-per-category dashboard module — nev
 
 ### Home actions
 
-The two home actions use a black-and-yellow pair: Reportar is a black card (`--report-button`) with a yellow border and orbit (`--action-report-border`); Estadísticas is a yellow card (`--explore-fill`, `--explore-border`) with dark ink (`--explore-contrast`). These tokens are for the home actions only. The Reportar icon is a custom sign (`public/report-icon.png`) drawn as a CSS mask over `currentColor`, so it takes the surrounding text color like a lucide icon.
+Reportar is a black card (`--report-button`) with a lime orbit (`--action-report-border`); Estadísticas is lime (`--explore-fill`) with an ink border and ink text. These tokens are for the home actions only. The Instagram link sits right below them as a white card with a 3px ink border and the handle in Anton, so it is easy to find for people arriving from the flyer. The Reportar icon is a custom sign (`public/report-icon.png`) drawn as a CSS mask over `currentColor`, so it takes the surrounding text color like a lucide icon.
 
 ### Neutral
 
-- **Civic Cream** (`oklch(0.985 0.012 92)`): Default light background. Keep it close to neutral.
-- **Quiet Panel** (`oklch(0.957 0.011 96)`): App shell panels, dashboard bands, table headers, and quiet section backgrounds.
-- **Raised Surface** (`oklch(0.997 0.006 96)`): Cards, share modules, form groups, and popovers.
-- **Ink Green-Black** (`oklch(0.190 0.018 160)`): Primary text on light surfaces.
-- **Muted Green-Gray** (`oklch(0.450 0.014 160)`): Secondary text that must remain readable; never use pale placeholder gray.
-- **Border Mist** (`oklch(0.860 0.014 96)`): Dividers, input borders, chip outlines, and chart grid lines.
-- **Tech Blue Black** (`oklch(0.145 0.036 252)`): Dark theme background, blue-black panels, no white radial wash.
+- **Paper** (`oklch(0.985 0.012 114)`): Light background of every page except home. Kept near white so route colors stay readable.
+- **Quiet Panel** (`oklch(0.950 0.022 114)`): App shell panels, dashboard bands, table headers, and quiet section backgrounds.
+- **Raised Surface** (`oklch(1 0 0)`): Cards, share modules, form groups, and popovers.
+- **Ink** (`oklch(0.170 0.005 114)`): Primary text on light surfaces.
+- **Muted Olive-Gray** (`oklch(0.420 0.012 114)`): Secondary text, readable on lime too; never use pale placeholder gray.
+- **Border Mist** (`oklch(0.860 0.020 114)`): Dividers, input borders, chip outlines, and chart grid lines.
+- **Night** (`oklch(0.160 0.006 114)`): Dark theme background, home included; lime becomes the accent.
 
 ### Named Rules
 
@@ -184,20 +187,20 @@ The two home actions use a black-and-yellow pair: Reportar is a black card (`--r
 
 **The No Bait Rule.** In the problem selector, all 13 problems stay equal visual weight until selected. Grouping by category is for scannability only — never color-code or rank problems by severity within the form.
 
-**The No Decorative Wallpaper Rule.** Color belongs in data, selected states, and primary action motion, not in the global page background. The global app glow is allowed only as a subtle neutral shell treatment.
+**The No Decorative Wallpaper Rule.** Only home carries the lime background (`.home-page`), because it is the flyer continued. Every other page stays on Paper so color belongs to data, selected states and primary actions.
 
 ## 3. Typography
 
-**Display Font:** Geist, with Inter and system sans fallbacks
+**Display Font:** Anton Regular (`--font-display`, loaded with `next/font`), with Impact fallback
 **Body Font:** Geist, with Inter and system sans fallbacks
 **Label/Mono Font:** Geist Mono for timestamps, unit identifiers, report IDs, and compact data
 
-**Character:** One product sans keeps the interface credible and fast. Distinction comes from weight, tabular numbers, spacing, and data composition rather than a second display font.
+**Character:** Anton, the flyer font, carries headings, the app name, home action titles and the home report count. It only exists in regular weight, so never set it bolder. Everything read in small sizes stays in the product sans.
 
 ### Hierarchy
 
-- **Display** (680, 2.25rem, 1.04): Home title and major share-card titles only. Keep letter spacing at `-0.025em`; never tighter than `-0.04em`.
-- **Headline** (650, 1.5rem, 1.12): Dashboard module headings, route titles, and major empty states.
+- **Display** (Anton 400, 2.5rem, 1.08, uppercase): Home headline only.
+- **Headline** (Anton 400, 1rem to 1.5rem): Every `h1` and `h2`, set once in `globals.css`.
 - **Title** (620, 1rem, 1.25): Card titles, form group labels, chart captions, and table headings.
 - **Body** (400, 0.9375rem, 1.5): Descriptions, methodology, and summaries. Cap prose around 65-75ch.
 - **Label** (580, 0.8125rem, 1.2): Buttons, chips, control labels, filter labels, and compact legends. Do not use all-caps tracking as a default style.
@@ -209,7 +212,7 @@ The two home actions use a black-and-yellow pair: Reportar is a black card (`--r
 
 **The Balanced Wrap Rule.** Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty` (set once in `globals.css` base layer) so lines break evenly for glance reading on the move.
 
-**The No Display Labels Rule.** Buttons, nav items, chips, form controls, and chart labels always use the UI scale, never display typography.
+**The No Display Labels Rule.** Buttons, nav items, chips, form controls, and chart labels always use the UI scale, never display typography. The three home cards (Reportar, Estadísticas, Instagram) are the exception.
 
 ## 4. Elevation
 
@@ -217,9 +220,9 @@ The system is flat by default. Depth comes from tonal layering, borders, spacing
 
 ### Shadow Vocabulary
 
-- **Popover Shadow** (`0 6px 14px oklch(0.190 0.018 160 / 0.12)`): Autocomplete menus, tooltips, and small floating panels.
-- **Toast Shadow** (`0 8px 18px oklch(0.190 0.018 160 / 0.16)`): Undoable submission feedback and temporary confirmations.
-- **Share Preview Shadow** (`0 8px 8px oklch(0.190 0.018 160 / 0.10)`): Optional preview lift only; do not pair with a decorative border-and-wide-shadow card style.
+- **Popover Shadow** (`0 6px 14px oklch(0.190 0.018 114 / 0.12)`): Autocomplete menus, tooltips, and small floating panels.
+- **Toast Shadow** (`0 8px 18px oklch(0.190 0.018 114 / 0.16)`): Undoable submission feedback and temporary confirmations.
+- **Share Preview Shadow** (`0 8px 8px oklch(0.190 0.018 114 / 0.10)`): Optional preview lift only; do not pair with a decorative border-and-wide-shadow card style.
 
 ### Named Rules
 
@@ -232,15 +235,15 @@ The system is flat by default. Depth comes from tonal layering, borders, spacing
 ### Buttons
 
 - **Shape:** Compact rectangle with 8px radius. Full pill only for tiny status badges or segmented controls.
-- **Primary:** Civic Green fill, white text, 12px x 16px padding, medium weight label.
-- **Hover / Focus:** 150-200ms color/outline transition. Focus ring is 2px outside using Civic Green, plus a neutral offset.
+- **Primary:** `--primary` fill, white text, 12px x 16px padding, medium weight label.
+- **Hover / Focus:** 150-200ms color/outline transition. Focus ring is 2px outside using `--primary`, plus a neutral offset.
 - **Secondary / Ghost:** Neutral surface with ink text and a visible border. Ghost buttons are for low-risk utility actions only.
 - **Disabled / Loading:** Preserve dimensions. Loading uses inline progress text or skeleton affordance, not a centered spinner that shifts layout.
 
 ### Chips
 
 - **Route Chips:** Fixed-size compact buttons, 9 across a 2-column grid on mobile. Unselected chips use neutral background, route-colored dot/short bar, ink label, and border. Selected chips use route-color fill, contrast-correct text, check icon, and strong outline.
-- **Range Chips:** Neutral segmented controls for `Hoy`, `7 días`, `30 días`, `Todo`. Selected state uses Civic Green or neutral dark fill, not a route or category color.
+- **Range Chips:** Neutral segmented controls for `Hoy`, `7 días`, `30 días`, `Todo`. Selected state uses `--primary` or neutral dark fill, not a route or category color.
 - **Tap Targets:** Chips and form choices are at least `--tap-target` (44px) tall — the app is used one-handed on a moving bus. Controls that must stay visually small (the `?` help trigger, chart share button) get the `.hit-slop` class, which extends the touch area invisibly by `--hit-slop` on every side.
 
 ### Cards / Containers
@@ -254,14 +257,14 @@ The system is flat by default. Depth comes from tonal layering, borders, spacing
 ### Inputs / Fields
 
 - **Style:** Neutral background, 1px border, 8px radius, 12px padding, full-width on mobile.
-- **Focus:** Border shifts to Civic Green with a 2px outline.
-- **Placeholder:** Must pass contrast; use Muted Green-Gray, not default browser gray.
+- **Focus:** Border shifts to `--primary` with a 2px outline.
+- **Placeholder:** Must pass contrast; use Muted Olive-Gray, not default browser gray.
 - **Error / Disabled:** Error uses Danger with text explanation. Disabled state reduces contrast only within WCAG limits and never hides labels.
 - **Unit Field:** Optional field with helper tooltip; do not mark it as optional in the visible label. Accepts either a bus unit number or a licence plate — 1-10 alphanumeric characters, normalized uppercase. Suggestions filter by selected route. Submitting without a unit opens an accessible confirmation dialog whose primary action returns focus to this field; the secondary action confirms submission without a unit.
 
 ### Navigation
 
-- **Home:** Compact civic landing with title, mission sentence, live snapshot, two large action buttons, theme switch, and mandatory disclaimer. No language switch in v1 — the app is Spanish-only (see `PRODUCT.md`).
+- **Home:** Compact civic landing with title, mission sentence, live snapshot, two large action buttons, a large Instagram link, theme switch, and mandatory disclaimer. No language switch in v1 — the app is Spanish-only (see `PRODUCT.md`).
 - **App Header:** Small logo mark, current route title, theme utility, and clear back/home affordance on `/reportar`.
 - **Raycast-Style Nav:** A compact floating or inset top utility bar with crisp active states, icon+label actions where useful, and fast state transitions.
 - **Dashboard Filters:** Sticky or near-sticky route and range controls on mobile. The active filter summary should include selected routes and the active range. Filters should never cover chart content. Filter popovers must be scroll-contained, lock page scroll while open, keep an accessible dialog title, and retain a visible close button.
@@ -286,7 +289,7 @@ There is no Termo Indicator, fleet-coverage percentage, confidence score, or any
 
 ### Logo / App Icon
 
-A black bus on a yellow rounded square (`public/icon.svg`), matching the home actions' black-and-yellow pair. The favicon, PWA and Apple touch PNGs and `src/app/favicon.ico` are rendered from that SVG — regenerate them together when it changes. No logo motion.
+A black bus on a lime rounded square (`public/icon.svg`), matching the flyer. The favicon, PWA and Apple touch PNGs and `src/app/favicon.ico` are rendered from that SVG — regenerate them together when it changes. No logo motion.
 
 ## 6. Layout Principles
 
@@ -304,7 +307,7 @@ The app is read one-handed on a moving bus. Layout serves glanceability first: o
 
 ### Do:
 
-- **Do** use a mostly light creamy interface with dark mode support from v1.
+- **Do** use a mostly light interface with a lime home page with dark mode support from v1.
 - **Do** use 8px cards, 8px controls, and 12px only for larger app panels or share cards.
 - **Do** keep the dashboard vertical on mobile; no chart carousel for v1.
 - **Do** make every major dashboard module screenshot-friendly with title, range, legend, data, and takeaway.

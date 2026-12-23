@@ -2,28 +2,32 @@
 
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0.012 92);
-  --foreground: oklch(0.19 0.018 160);
-  --surface: oklch(0.957 0.011 96);
-  --surface-raised: oklch(0.997 0.006 96);
-  --muted: oklch(0.45 0.014 160);
-  --border: oklch(0.86 0.014 96);
-  --page-glow: oklch(0.89 0.055 78 / 0.64);
-  --nav-surface: oklch(1 0.003 96 / 0.94);
-  --drawer-surface: oklch(0.997 0.006 96);
-  --action-report-border: oklch(0.86 0.17 95);
+  /* The lime of the printed flyer (#d2de24). Only dark ink is readable on it. */
+  --brand: oklch(0.863 0.186 113.7);
+  --home-background: var(--brand);
+  /* Bars and lines drawn on cards: lime disappears on white, so light mode uses ink. */
+  --chart-mark: var(--foreground);
+  --background: oklch(0.985 0.012 114);
+  --foreground: oklch(0.17 0.005 114);
+  --surface: oklch(0.95 0.022 114);
+  --surface-raised: oklch(1 0 0);
+  --muted: oklch(0.42 0.012 114);
+  --border: oklch(0.86 0.02 114);
+  --nav-surface: oklch(1 0 0 / 0.94);
+  --drawer-surface: oklch(1 0 0);
+  --action-report-border: var(--brand);
   --action-report-sheen: oklch(1 0 0 / 0.28);
-  --accent: oklch(0.72 0.165 72);
-  --accent-contrast: oklch(0.19 0.018 160);
-  --report-button: oklch(0.2 0 0);
+  --accent: var(--brand);
+  --accent-contrast: oklch(0.17 0.005 114);
+  --report-button: oklch(0.17 0.005 114);
   --report-button-foreground: oklch(0.99 0 0);
-  --report-particle: oklch(0.99 0.055 92);
-  --report-active-blur: oklch(0.78 0.16 74 / 0.48);
-  --primary: oklch(0.52 0.125 160);
+  --report-particle: oklch(0.97 0.08 114);
+  --report-active-blur: oklch(0.863 0.186 113.7 / 0.48);
+  --primary: oklch(0.17 0.005 114);
   --primary-contrast: oklch(0.99 0 0);
-  --explore-fill: oklch(0.9 0.16 98);
-  --explore-border: oklch(0.8 0.16 90);
-  --explore-contrast: oklch(0.19 0.018 160);
+  --explore-fill: var(--brand);
+  --explore-border: var(--foreground);
+  --explore-contrast: oklch(0.17 0.005 114);
   /* Legacy heat-state tokens: still consumed by out-of-scope component code
      (action-icons.tsx, app-header.tsx, home/reportar pages) via the
      --color-heat-* Tailwind exposure below. Kept working as-is pending the
@@ -58,7 +62,7 @@
   --duration-base: 200ms;
   --duration-drawer: 500ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-popover: 0 6px 14px oklch(0.19 0.018 160 / 0.12);
+  --shadow-popover: 0 6px 14px oklch(0.17 0.005 114 / 0.12);
   --logo-diamond-radius: 5px;
   --logo-highlight-width: 2px;
   --z-sticky: 30;
@@ -68,25 +72,24 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.145 0.036 252);
-  --foreground: oklch(0.935 0.014 245);
-  --surface: oklch(0.205 0.034 250);
-  --surface-raised: oklch(0.255 0.037 248);
-  --muted: oklch(0.73 0.028 245);
-  --border: oklch(0.36 0.04 248);
-  --page-glow: oklch(0.34 0.075 245 / 0.5);
-  --nav-surface: oklch(0.19 0.04 250 / 0.9);
-  --drawer-surface: oklch(0.16 0.036 252);
-  --action-report-border: oklch(0.86 0.17 95);
+  --background: oklch(0.16 0.006 114);
+  --foreground: oklch(0.96 0.01 114);
+  --surface: oklch(0.21 0.008 114);
+  --surface-raised: oklch(0.25 0.01 114);
+  --muted: oklch(0.76 0.015 114);
+  --border: oklch(0.38 0.014 114);
+  --nav-surface: oklch(0.2 0.008 114 / 0.9);
+  --drawer-surface: oklch(0.19 0.008 114);
   --action-report-sheen: oklch(1 0 0 / 0.22);
-  --accent: oklch(0.74 0.15 76);
-  --accent-contrast: oklch(0.145 0.036 252);
   --report-button: oklch(0.1 0 0);
   --report-button-foreground: oklch(0.99 0 0);
-  --explore-fill: oklch(0.85 0.15 95);
-  --explore-border: oklch(0.9 0.16 98);
-  --report-particle: oklch(0.98 0.04 92);
-  --report-active-blur: oklch(0.78 0.16 74 / 0.42);
+  --report-particle: oklch(0.97 0.08 114);
+  --report-active-blur: oklch(0.863 0.186 113.7 / 0.42);
+  --primary: var(--brand);
+  --primary-contrast: oklch(0.17 0.005 114);
+  --explore-border: var(--brand);
+  --home-background: var(--background);
+  --chart-mark: var(--brand);
 }
 
 @theme inline {
@@ -115,6 +118,7 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
   --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
@@ -131,13 +135,26 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background:
-    radial-gradient(circle at 50% -10%, var(--page-glow), transparent 32rem),
-    var(--background);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+/* The home page is the flyer: lime edge to edge, overscroll included. */
+html:has(.home-page),
+body:has(.home-page) {
+  background: var(--home-background);
+}
+
+/* Anton only ships in regular weight, so bolder weights would be faked by the
+   browser. Unlayered on purpose: it must win over the font utilities on headings. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 @layer base {
@@ -414,7 +431,7 @@ button:disabled {
 }
 
 ::selection {
-  background: oklch(0.72 0.165 72 / 0.35);
+  background: oklch(0.863 0.186 113.7 / 0.5);
 }
 
 @keyframes heat-shimmer {

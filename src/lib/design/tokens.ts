@@ -1,6 +1,6 @@
 export const THEME_COLORS = {
-  lightBackground: "oklch(1 0 0)",
-  darkBackground: "oklch(0.105 0 0)",
+  lightBackground: "#d2de24",
+  darkBackground: "#0f0f0c",
 } as const;
 
 export const CHART_TOKENS = {
@@ -44,18 +44,49 @@ export const SERIES_CHART_COLORS = [
 export const FEEDBACK_TOKENS = {
   undoToastDurationMs: 12_000,
   installToastDurationMs: 20_000,
+  followToastDurationMs: 15_000,
+} as const;
+
+// 9:16 story card (/api/og/semana). Instagram covers roughly the top and
+// bottom 250px of a story with its own UI, so the safe padding keeps key
+// content out of those bands. Colors reuse SOCIAL_IMAGE_TOKENS.
+export const STORY_IMAGE_TOKENS = {
+  width: 1080,
+  height: 1920,
+  safePaddingBlockPx: 220,
+  paddingInlinePx: 80,
+  logoPx: 72,
+  brandPx: 36,
+  titlePx: 52,
+  rangePx: 34,
+  totalPx: 130,
+  totalLabelPx: 40,
+  sectionTitlePx: 30,
+  routeLabelPx: 30,
+  routeLabelWidthPx: 260,
+  countWidthPx: 90,
+  barHeightPx: 30,
+  barMinWidthPx: 8,
+  rowGapPx: 12,
+  problemPx: 28,
+  footerPx: 28,
+  ctaPx: 40,
+  sectionGapPx: 36,
+  stackGapPx: 12,
+  radiusPx: 8,
+  cacheSeconds: 600,
 } as const;
 
 export const SOCIAL_IMAGE_TOKENS = {
   width: 1200,
   height: 630,
-  background: "#fbfaf7",
+  background: "#fafbf0",
   surface: "#ffffff",
-  ink: "#183027",
-  muted: "#5e6a63",
-  border: "#dcd8cf",
-  primary: "#008b5f",
-  accent: "#d99100",
+  ink: "#11110f",
+  muted: "#4d4e45",
+  border: "#11110f",
+  primary: "#11110f",
+  accent: "#d2de24",
   categoryFiabilidad: "#3d5da8",
   categorySeguridad: "#c23b2e",
   logoContainerPx: 64,
