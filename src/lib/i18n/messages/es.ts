@@ -6,7 +6,7 @@ export const messages = {
     socialDescription:
       "Reportá y explorá señales de pasajeros sobre problemas en las rutas de buses de San Pedro.",
     socialImageAlt:
-      "Vista previa de San Pedro en Bus con un resumen de reportes de pasajeros del servicio de buses",
+      "San Pedro en Bus: Que se sepa lo que pasa con el bus. Dibujo de un bus lleno sobre fondo verde lima e Instagram @sanpedroenbus",
     // Per-page <title> and meta description for search results. Subpage titles
     // get " · San Pedro en Bus" appended; the home title is used as-is.
     pages: {

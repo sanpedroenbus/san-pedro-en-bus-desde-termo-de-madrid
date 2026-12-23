@@ -291,6 +291,10 @@ There is no Termo Indicator, fleet-coverage percentage, confidence score, or any
 
 A black bus on a lime rounded square (`public/icon.svg`), matching the flyer. The favicon, PWA and Apple touch PNGs and `src/app/favicon.ico` are rendered from that SVG — regenerate them together when it changes. No logo motion.
 
+### Share images and videos
+
+The link preview (`/api/og`) is the flyer in miniature: lime background, Anton headline, ink bus and the Instagram handle in a white box. Its sizes are in `SOCIAL_IMAGE_TOKENS`. Videos follow `docs/VIDEO-STYLE.md`.
+
 ## 6. Layout Principles
 
 The app is read one-handed on a moving bus. Layout serves glanceability first: one column, big targets, numbers that line up.

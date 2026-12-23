@@ -1,19 +1,27 @@
 /* eslint-disable @next/next/no-img-element */
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { NextResponse, type NextRequest } from "next/server";
-import { SOCIAL_IMAGE_TOKENS } from "@/lib/design/tokens";
+import { SOCIAL_IMAGE_TOKENS as T } from "@/lib/design/tokens";
 import { isLocale } from "@/lib/i18n/config";
 import { messages as esMessages } from "@/lib/i18n/messages/es";
+import { getMetadataBase } from "@/lib/metadata";
 
+// The link preview people see when the site is shared: the printed flyer in
+// miniature. Font and drawing are read from disk (next.config.ts ships them with
+// this function) because the renderer blocks private/loopback image URLs.
 export async function GET(request: NextRequest) {
   const requestedLocale = request.nextUrl.searchParams.get("lang") ?? undefined;
   const queryKeys = [...request.nextUrl.searchParams.keys()];
   if (!isLocale(requestedLocale) || queryKeys.length !== 1 || queryKeys[0] !== "lang") {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
-  const locale = requestedLocale;
   const dictionary = esMessages;
-  const origin = request.nextUrl.origin;
+  const [anton, bus] = await Promise.all([
+    readFile(join(process.cwd(), "src/assets/fonts/Anton-Regular.ttf")),
+    readFile(join(process.cwd(), "public/landing-bus.png")),
+  ]);
 
   const response = new ImageResponse(
     (
@@ -22,233 +30,68 @@ export async function GET(request: NextRequest) {
           width: "100%",
           height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: SOCIAL_IMAGE_TOKENS.background,
-          color: SOCIAL_IMAGE_TOKENS.ink,
-          padding: SOCIAL_IMAGE_TOKENS.paddingPx,
-          fontFamily: "Arial, sans-serif",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          background: T.accent,
+          color: T.ink,
+          padding: `${T.paddingBlockPx}px ${T.paddingInlinePx}px`,
+          fontFamily: "Anton",
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div
+            style={{
+              display: "flex",
+              background: T.ink,
+              color: T.surface,
+              borderRadius: T.radiusPx,
+              padding: `${T.labelPaddingBlockPx}px ${T.labelPaddingInlinePx}px`,
+              fontSize: T.brandPx,
+            }}
+          >
+            {dictionary.common.appName}
+          </div>
+          <div style={{ display: "flex", fontSize: T.hostPx }}>{getMetadataBase().host}</div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", width: T.headlineWidthPx, fontSize: T.headlinePx, lineHeight: T.headlineLineHeight, textTransform: "uppercase" }}>
+            {dictionary.home.mission}
+          </div>
+          <img alt="" height={T.busHeightPx} src={`data:image/png;base64,${bus.toString("base64")}`} width={T.busWidthPx} />
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between",
-              gap: SOCIAL_IMAGE_TOKENS.logoGapPx,
-              border: `${SOCIAL_IMAGE_TOKENS.logoBorderPx}px solid ${SOCIAL_IMAGE_TOKENS.border}`,
-              borderRadius: SOCIAL_IMAGE_TOKENS.radiusPx,
-              background: SOCIAL_IMAGE_TOKENS.surface,
-              padding: SOCIAL_IMAGE_TOKENS.cardPaddingPx,
+              gap: T.labelPaddingInlinePx,
+              background: T.surface,
+              border: `${T.borderPx}px solid ${T.ink}`,
+              borderRadius: T.radiusPx,
+              padding: `${T.labelPaddingBlockPx}px ${T.labelPaddingInlinePx}px`,
+              fontSize: T.handlePx,
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: SOCIAL_IMAGE_TOKENS.logoGapPx,
-              }}
-            >
-              <img
-                alt=""
-                height={SOCIAL_IMAGE_TOKENS.logoContainerPx}
-                src={`${origin}/icon.svg`}
-                width={SOCIAL_IMAGE_TOKENS.logoContainerPx}
-              />
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: SOCIAL_IMAGE_TOKENS.stackGapPx,
-                }}
-              >
-                <div style={{ fontSize: SOCIAL_IMAGE_TOKENS.headerTitlePx, fontWeight: 700 }}>
-                  {dictionary.common.appName}
-                </div>
-                <div style={{ color: SOCIAL_IMAGE_TOKENS.muted, fontSize: SOCIAL_IMAGE_TOKENS.headerTextPx }}>
-                  {dictionary.common.disclaimer}
-                </div>
-              </div>
-            </div>
-            <div
-              style={{
-                width: SOCIAL_IMAGE_TOKENS.navMenuPx,
-                height: SOCIAL_IMAGE_TOKENS.navMenuPx,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: SOCIAL_IMAGE_TOKENS.stackGapPx,
-                borderRadius: SOCIAL_IMAGE_TOKENS.radiusPx,
-              }}
-            >
-              {[0, 1, 2].map((line) => (
-                <div
-                  key={line}
-                  style={{
-                    width: SOCIAL_IMAGE_TOKENS.navMenuLineWidthPx,
-                    height: SOCIAL_IMAGE_TOKENS.navMenuLineHeightPx,
-                    background: SOCIAL_IMAGE_TOKENS.ink,
-                    borderRadius: SOCIAL_IMAGE_TOKENS.pillRadiusPx,
-                  }}
-                />
-              ))}
-            </div>
+            {/* Same drawing as InstagramIcon, which relies on Tailwind classes the renderer lacks. */}
+            <svg fill="none" height={T.handlePx} stroke={T.ink} strokeLinecap="round" strokeWidth={2} viewBox="0 0 24 24" width={T.handlePx}>
+              <rect height="20" rx="5" width="20" x="2" y="2" />
+              <circle cx="12" cy="12" r="4" />
+              <path d="M17.5 6.5h.01" />
+            </svg>
+            {dictionary.common.instagramHandle}
           </div>
-
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: SOCIAL_IMAGE_TOKENS.sectionGapPx,
-              textAlign: "center",
-            }}
-          >
-            <img
-              alt=""
-              height={SOCIAL_IMAGE_TOKENS.busHeightPx}
-              src={`${origin}/landing-bus.png`}
-              style={{
-                width: SOCIAL_IMAGE_TOKENS.busWidthPx,
-                height: SOCIAL_IMAGE_TOKENS.busHeightPx,
-                opacity: SOCIAL_IMAGE_TOKENS.busOpacity,
-              }}
-              width={SOCIAL_IMAGE_TOKENS.busWidthPx}
-            />
-            <div
-              style={{
-                maxWidth: SOCIAL_IMAGE_TOKENS.textMaxWidthPx,
-                color: SOCIAL_IMAGE_TOKENS.muted,
-                fontSize: SOCIAL_IMAGE_TOKENS.descriptionPx,
-                lineHeight: SOCIAL_IMAGE_TOKENS.descriptionLineHeight,
-              }}
-            >
-              {dictionary.home.mission}
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignSelf: "center",
-              gap: SOCIAL_IMAGE_TOKENS.actionGapPx,
-              width: SOCIAL_IMAGE_TOKENS.actionRowWidthPx,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flex: 1,
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: SOCIAL_IMAGE_TOKENS.logoGapPx,
-                background: SOCIAL_IMAGE_TOKENS.accent,
-                border: `${SOCIAL_IMAGE_TOKENS.logoBorderPx}px solid ${SOCIAL_IMAGE_TOKENS.accent}`,
-                borderRadius: SOCIAL_IMAGE_TOKENS.radiusPx,
-                color: SOCIAL_IMAGE_TOKENS.ink,
-                padding: `${SOCIAL_IMAGE_TOKENS.actionPaddingBlockPx}px ${SOCIAL_IMAGE_TOKENS.actionPaddingInlinePx}px`,
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: SOCIAL_IMAGE_TOKENS.stackGapPx }}>
-                <span style={{ fontSize: SOCIAL_IMAGE_TOKENS.actionTitlePx, fontWeight: 700 }}>
-                  {dictionary.common.report}
-                </span>
-                <span style={{ fontSize: SOCIAL_IMAGE_TOKENS.actionDescriptionPx, opacity: 0.9 }}>
-                  {dictionary.home.reportDescription}
-                </span>
-              </div>
-              <div
-                style={{
-                  width: SOCIAL_IMAGE_TOKENS.actionIconPx,
-                  height: SOCIAL_IMAGE_TOKENS.actionIconPx,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: SOCIAL_IMAGE_TOKENS.ink,
-                }}
-              >
-                <svg height={SOCIAL_IMAGE_TOKENS.actionIconPx} viewBox="0 0 44 44" width={SOCIAL_IMAGE_TOKENS.actionIconPx}>
-                  <path d="M22 5 41 38H3L22 5Z" fill="none" stroke={SOCIAL_IMAGE_TOKENS.ink} strokeLinejoin="round" strokeWidth="4" />
-                  <path d="M22 16v10" stroke={SOCIAL_IMAGE_TOKENS.ink} strokeLinecap="round" strokeWidth="4" />
-                  <circle cx="22" cy="32" fill={SOCIAL_IMAGE_TOKENS.ink} r="2.5" />
-                </svg>
-              </div>
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flex: 1,
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: SOCIAL_IMAGE_TOKENS.logoGapPx,
-                background: SOCIAL_IMAGE_TOKENS.surface,
-                border: `${SOCIAL_IMAGE_TOKENS.logoBorderPx}px solid ${SOCIAL_IMAGE_TOKENS.border}`,
-                borderRadius: SOCIAL_IMAGE_TOKENS.radiusPx,
-                color: SOCIAL_IMAGE_TOKENS.ink,
-                padding: `${SOCIAL_IMAGE_TOKENS.actionPaddingBlockPx}px ${SOCIAL_IMAGE_TOKENS.actionPaddingInlinePx}px`,
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: SOCIAL_IMAGE_TOKENS.stackGapPx }}>
-                <span style={{ fontSize: SOCIAL_IMAGE_TOKENS.actionTitlePx, fontWeight: 700 }}>
-                  {dictionary.common.explore}
-                </span>
-                <span style={{ color: SOCIAL_IMAGE_TOKENS.muted, fontSize: SOCIAL_IMAGE_TOKENS.actionDescriptionPx }}>
-                  {dictionary.home.exploreDescription}
-                </span>
-              </div>
-              <div
-                style={{
-                  width: SOCIAL_IMAGE_TOKENS.actionIconPx,
-                  height: SOCIAL_IMAGE_TOKENS.actionIconPx,
-                  display: "flex",
-                  alignItems: "flex-end",
-                  justifyContent: "center",
-                  gap: SOCIAL_IMAGE_TOKENS.stackGapPx,
-                }}
-              >
-                <span
-                  style={{
-                    width: SOCIAL_IMAGE_TOKENS.actionBarWidthPx,
-                    height: SOCIAL_IMAGE_TOKENS.actionBarSmPx,
-                    borderRadius: SOCIAL_IMAGE_TOKENS.markRadiusPx,
-                    background: SOCIAL_IMAGE_TOKENS.categoryFiabilidad,
-                  }}
-                />
-                <span
-                  style={{
-                    width: SOCIAL_IMAGE_TOKENS.actionBarWidthPx,
-                    height: SOCIAL_IMAGE_TOKENS.actionBarMdPx,
-                    borderRadius: SOCIAL_IMAGE_TOKENS.markRadiusPx,
-                    background: SOCIAL_IMAGE_TOKENS.primary,
-                  }}
-                />
-                <span
-                  style={{
-                    width: SOCIAL_IMAGE_TOKENS.actionBarWidthPx,
-                    height: SOCIAL_IMAGE_TOKENS.actionBarLgPx,
-                    borderRadius: SOCIAL_IMAGE_TOKENS.markRadiusPx,
-                    background: SOCIAL_IMAGE_TOKENS.categorySeguridad,
-                  }}
-                />
-              </div>
-            </div>
+          <div style={{ display: "flex", justifyContent: "flex-end", width: T.disclaimerWidthPx, fontSize: T.disclaimerPx, textAlign: "right" }}>
+            {dictionary.common.disclaimer}
           </div>
         </div>
       </div>
     ),
     {
-      width: SOCIAL_IMAGE_TOKENS.width,
-      height: SOCIAL_IMAGE_TOKENS.height,
+      width: T.width,
+      height: T.height,
+      fonts: [{ name: "Anton", data: anton, weight: 400, style: "normal" }],
     },
   );
   response.headers.set("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");

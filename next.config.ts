@@ -31,9 +31,10 @@ const nextConfig: NextConfig = {
   // Private LAN addresses too, so the dev server can be tried from a phone.
   allowedDevOrigins: ["127.0.0.1", "192.168.*.*", "10.*.*.*"],
   devIndicators: false,
-  // The weekly story card reads the logo from disk (the image renderer blocks
-  // fetching it from the site's own origin), so ship it with that function.
+  // The share images read these from disk (the image renderer blocks fetching
+  // them from the site's own origin), so ship them with their functions.
   outputFileTracingIncludes: {
+    "/api/og": ["./public/landing-bus.png", "./src/assets/fonts/Anton-Regular.ttf"],
     "/api/og/semana": ["./public/icon.svg"],
   },
   async headers() {
